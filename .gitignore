@@ -1,0 +1,12 @@
+build/
+dist/
+debian-i386/
+*.o
+*.ipa
+*.ipa.sha256
+*.mobileprovision
+.DS_Store
+__pycache__/
+config/local.json
+deps
+ios/signing/P2Signing.xcodeproj/

@@ -1,0 +1,1805 @@
+{
+ "source": "Portal Stories: Mel's bin/libsteam_api.so (Linux depot 317404), SDK 1.40",
+ "functions": {
+  "SteamAPI_ISteamClient_BReleaseSteamPipe": [
+   1,
+   2
+  ],
+  "SteamAPI_ISteamClient_BShutdownIfAllPipesClosed": [
+   22,
+   1
+  ],
+  "SteamAPI_ISteamClient_ConnectToGlobalUser": [
+   2,
+   2
+  ],
+  "SteamAPI_ISteamClient_CreateLocalUser": [
+   3,
+   3
+  ],
+  "SteamAPI_ISteamClient_CreateSteamPipe": [
+   0,
+   1
+  ],
+  "SteamAPI_ISteamClient_GetIPCCallCount": [
+   20,
+   1
+  ],
+  "SteamAPI_ISteamClient_GetISteamAppList": [
+   27,
+   4
+  ],
+  "SteamAPI_ISteamClient_GetISteamApps": [
+   15,
+   4
+  ],
+  "SteamAPI_ISteamClient_GetISteamController": [
+   25,
+   4
+  ],
+  "SteamAPI_ISteamClient_GetISteamFriends": [
+   8,
+   4
+  ],
+  "SteamAPI_ISteamClient_GetISteamGameServer": [
+   6,
+   4
+  ],
+  "SteamAPI_ISteamClient_GetISteamGameServerStats": [
+   14,
+   4
+  ],
+  "SteamAPI_ISteamClient_GetISteamGenericInterface": [
+   12,
+   4
+  ],
+  "SteamAPI_ISteamClient_GetISteamHTMLSurface": [
+   30,
+   4
+  ],
+  "SteamAPI_ISteamClient_GetISteamHTTP": [
+   23,
+   4
+  ],
+  "SteamAPI_ISteamClient_GetISteamInventory": [
+   34,
+   4
+  ],
+  "SteamAPI_ISteamClient_GetISteamMatchmaking": [
+   10,
+   4
+  ],
+  "SteamAPI_ISteamClient_GetISteamMatchmakingServers": [
+   11,
+   4
+  ],
+  "SteamAPI_ISteamClient_GetISteamMusic": [
+   28,
+   4
+  ],
+  "SteamAPI_ISteamClient_GetISteamMusicRemote": [
+   29,
+   4
+  ],
+  "SteamAPI_ISteamClient_GetISteamNetworking": [
+   16,
+   4
+  ],
+  "SteamAPI_ISteamClient_GetISteamParentalSettings": [
+   36,
+   4
+  ],
+  "SteamAPI_ISteamClient_GetISteamRemoteStorage": [
+   17,
+   4
+  ],
+  "SteamAPI_ISteamClient_GetISteamScreenshots": [
+   18,
+   4
+  ],
+  "SteamAPI_ISteamClient_GetISteamUGC": [
+   26,
+   4
+  ],
+  "SteamAPI_ISteamClient_GetISteamUnifiedMessages": [
+   24,
+   4
+  ],
+  "SteamAPI_ISteamClient_GetISteamUser": [
+   5,
+   4
+  ],
+  "SteamAPI_ISteamClient_GetISteamUserStats": [
+   13,
+   4
+  ],
+  "SteamAPI_ISteamClient_GetISteamUtils": [
+   9,
+   3
+  ],
+  "SteamAPI_ISteamClient_GetISteamVideo": [
+   35,
+   4
+  ],
+  "SteamAPI_ISteamClient_ReleaseUser": [
+   4,
+   3
+  ],
+  "SteamAPI_ISteamClient_SetLocalIPBinding": [
+   7,
+   3
+  ],
+  "SteamAPI_ISteamClient_SetWarningMessageHook": [
+   21,
+   2
+  ],
+  "SteamAPI_ISteamController_ActivateActionSet": [
+   6,
+   5
+  ],
+  "SteamAPI_ISteamController_GetActionSetHandle": [
+   5,
+   2
+  ],
+  "SteamAPI_ISteamController_GetAnalogActionData": [
+   12,
+   6
+  ],
+  "SteamAPI_ISteamController_GetAnalogActionHandle": [
+   11,
+   2
+  ],
+  "SteamAPI_ISteamController_GetAnalogActionOrigins": [
+   13,
+   8
+  ],
+  "SteamAPI_ISteamController_GetConnectedControllers": [
+   3,
+   2
+  ],
+  "SteamAPI_ISteamController_GetControllerForGamepadIndex": [
+   20,
+   2
+  ],
+  "SteamAPI_ISteamController_GetCurrentActionSet": [
+   7,
+   3
+  ],
+  "SteamAPI_ISteamController_GetDigitalActionData": [
+   9,
+   6
+  ],
+  "SteamAPI_ISteamController_GetDigitalActionHandle": [
+   8,
+   2
+  ],
+  "SteamAPI_ISteamController_GetDigitalActionOrigins": [
+   10,
+   8
+  ],
+  "SteamAPI_ISteamController_GetGamepadIndexForController": [
+   19,
+   3
+  ],
+  "SteamAPI_ISteamController_GetGlyphForActionOrigin": [
+   25,
+   2
+  ],
+  "SteamAPI_ISteamController_GetMotionData": [
+   21,
+   4
+  ],
+  "SteamAPI_ISteamController_GetStringForActionOrigin": [
+   24,
+   2
+  ],
+  "SteamAPI_ISteamController_Init": [
+   0,
+   1
+  ],
+  "SteamAPI_ISteamController_RunFrame": [
+   2,
+   1
+  ],
+  "SteamAPI_ISteamController_SetLEDColor": [
+   18,
+   7
+  ],
+  "SteamAPI_ISteamController_ShowAnalogActionOrigins": [
+   23,
+   8
+  ],
+  "SteamAPI_ISteamController_ShowBindingPanel": [
+   4,
+   3
+  ],
+  "SteamAPI_ISteamController_ShowDigitalActionOrigins": [
+   22,
+   8
+  ],
+  "SteamAPI_ISteamController_Shutdown": [
+   1,
+   1
+  ],
+  "SteamAPI_ISteamController_StopAnalogActionMomentum": [
+   14,
+   5
+  ],
+  "SteamAPI_ISteamController_TriggerHapticPulse": [
+   15,
+   5
+  ],
+  "SteamAPI_ISteamController_TriggerRepeatedHapticPulse": [
+   16,
+   8
+  ],
+  "SteamAPI_ISteamController_TriggerVibration": [
+   17,
+   5
+  ],
+  "SteamAPI_ISteamFriends_ActivateGameOverlay": [
+   28,
+   2
+  ],
+  "SteamAPI_ISteamFriends_ActivateGameOverlayInviteDialog": [
+   33,
+   3
+  ],
+  "SteamAPI_ISteamFriends_ActivateGameOverlayToStore": [
+   31,
+   3
+  ],
+  "SteamAPI_ISteamFriends_ActivateGameOverlayToUser": [
+   29,
+   4
+  ],
+  "SteamAPI_ISteamFriends_ActivateGameOverlayToWebPage": [
+   30,
+   2
+  ],
+  "SteamAPI_ISteamFriends_ClearRichPresence": [
+   44,
+   1
+  ],
+  "SteamAPI_ISteamFriends_CloseClanChatWindowInSteam": [
+   63,
+   3
+  ],
+  "SteamAPI_ISteamFriends_DownloadClanActivityCounts": [
+   23,
+   3
+  ],
+  "SteamAPI_ISteamFriends_EnumerateFollowingList": [
+   69,
+   2
+  ],
+  "SteamAPI_ISteamFriends_GetChatMemberByIndex": [
+   57,
+   4
+  ],
+  "SteamAPI_ISteamFriends_GetClanActivityCounts": [
+   22,
+   6
+  ],
+  "SteamAPI_ISteamFriends_GetClanByIndex": [
+   19,
+   2
+  ],
+  "SteamAPI_ISteamFriends_GetClanChatMemberCount": [
+   56,
+   3
+  ],
+  "SteamAPI_ISteamFriends_GetClanChatMessage": [
+   59,
+   8
+  ],
+  "SteamAPI_ISteamFriends_GetClanCount": [
+   18,
+   1
+  ],
+  "SteamAPI_ISteamFriends_GetClanName": [
+   20,
+   3
+  ],
+  "SteamAPI_ISteamFriends_GetClanOfficerByIndex": [
+   41,
+   4
+  ],
+  "SteamAPI_ISteamFriends_GetClanOfficerCount": [
+   40,
+   3
+  ],
+  "SteamAPI_ISteamFriends_GetClanOwner": [
+   39,
+   3
+  ],
+  "SteamAPI_ISteamFriends_GetClanTag": [
+   21,
+   3
+  ],
+  "SteamAPI_ISteamFriends_GetCoplayFriend": [
+   51,
+   2
+  ],
+  "SteamAPI_ISteamFriends_GetCoplayFriendCount": [
+   50,
+   1
+  ],
+  "SteamAPI_ISteamFriends_GetFollowerCount": [
+   67,
+   3
+  ],
+  "SteamAPI_ISteamFriends_GetFriendByIndex": [
+   4,
+   3
+  ],
+  "SteamAPI_ISteamFriends_GetFriendCoplayGame": [
+   53,
+   3
+  ],
+  "SteamAPI_ISteamFriends_GetFriendCoplayTime": [
+   52,
+   3
+  ],
+  "SteamAPI_ISteamFriends_GetFriendCount": [
+   3,
+   2
+  ],
+  "SteamAPI_ISteamFriends_GetFriendCountFromSource": [
+   24,
+   3
+  ],
+  "SteamAPI_ISteamFriends_GetFriendFromSourceByIndex": [
+   25,
+   4
+  ],
+  "SteamAPI_ISteamFriends_GetFriendGamePlayed": [
+   8,
+   4
+  ],
+  "SteamAPI_ISteamFriends_GetFriendMessage": [
+   66,
+   7
+  ],
+  "SteamAPI_ISteamFriends_GetFriendPersonaName": [
+   7,
+   3
+  ],
+  "SteamAPI_ISteamFriends_GetFriendPersonaNameHistory": [
+   9,
+   4
+  ],
+  "SteamAPI_ISteamFriends_GetFriendPersonaState": [
+   6,
+   3
+  ],
+  "SteamAPI_ISteamFriends_GetFriendRelationship": [
+   5,
+   3
+  ],
+  "SteamAPI_ISteamFriends_GetFriendRichPresence": [
+   45,
+   4
+  ],
+  "SteamAPI_ISteamFriends_GetFriendRichPresenceKeyByIndex": [
+   47,
+   4
+  ],
+  "SteamAPI_ISteamFriends_GetFriendRichPresenceKeyCount": [
+   46,
+   3
+  ],
+  "SteamAPI_ISteamFriends_GetFriendSteamLevel": [
+   10,
+   3
+  ],
+  "SteamAPI_ISteamFriends_GetFriendsGroupCount": [
+   12,
+   1
+  ],
+  "SteamAPI_ISteamFriends_GetFriendsGroupIDByIndex": [
+   13,
+   2
+  ],
+  "SteamAPI_ISteamFriends_GetFriendsGroupMembersCount": [
+   15,
+   2
+  ],
+  "SteamAPI_ISteamFriends_GetFriendsGroupMembersList": [
+   16,
+   4
+  ],
+  "SteamAPI_ISteamFriends_GetFriendsGroupName": [
+   14,
+   2
+  ],
+  "SteamAPI_ISteamFriends_GetLargeFriendAvatar": [
+   36,
+   3
+  ],
+  "SteamAPI_ISteamFriends_GetMediumFriendAvatar": [
+   35,
+   3
+  ],
+  "SteamAPI_ISteamFriends_GetPersonaName": [
+   0,
+   1
+  ],
+  "SteamAPI_ISteamFriends_GetPersonaState": [
+   2,
+   1
+  ],
+  "SteamAPI_ISteamFriends_GetPlayerNickname": [
+   11,
+   3
+  ],
+  "SteamAPI_ISteamFriends_GetSmallFriendAvatar": [
+   34,
+   3
+  ],
+  "SteamAPI_ISteamFriends_GetUserRestrictions": [
+   42,
+   1
+  ],
+  "SteamAPI_ISteamFriends_HasFriend": [
+   17,
+   4
+  ],
+  "SteamAPI_ISteamFriends_InviteUserToGame": [
+   49,
+   4
+  ],
+  "SteamAPI_ISteamFriends_IsClanChatAdmin": [
+   60,
+   5
+  ],
+  "SteamAPI_ISteamFriends_IsClanChatWindowOpenInSteam": [
+   61,
+   3
+  ],
+  "SteamAPI_ISteamFriends_IsFollowing": [
+   68,
+   3
+  ],
+  "SteamAPI_ISteamFriends_IsUserInSource": [
+   26,
+   5
+  ],
+  "SteamAPI_ISteamFriends_JoinClanChatRoom": [
+   54,
+   3
+  ],
+  "SteamAPI_ISteamFriends_LeaveClanChatRoom": [
+   55,
+   3
+  ],
+  "SteamAPI_ISteamFriends_OpenClanChatWindowInSteam": [
+   62,
+   3
+  ],
+  "SteamAPI_ISteamFriends_ReplyToFriendMessage": [
+   65,
+   4
+  ],
+  "SteamAPI_ISteamFriends_RequestClanOfficerList": [
+   38,
+   3
+  ],
+  "SteamAPI_ISteamFriends_RequestFriendRichPresence": [
+   48,
+   3
+  ],
+  "SteamAPI_ISteamFriends_RequestUserInformation": [
+   37,
+   4
+  ],
+  "SteamAPI_ISteamFriends_SendClanChatMessage": [
+   58,
+   4
+  ],
+  "SteamAPI_ISteamFriends_SetInGameVoiceSpeaking": [
+   27,
+   4
+  ],
+  "SteamAPI_ISteamFriends_SetListenForFriendsMessages": [
+   64,
+   2
+  ],
+  "SteamAPI_ISteamFriends_SetPersonaName": [
+   1,
+   2
+  ],
+  "SteamAPI_ISteamFriends_SetPlayedWith": [
+   32,
+   3
+  ],
+  "SteamAPI_ISteamFriends_SetRichPresence": [
+   43,
+   3
+  ],
+  "SteamAPI_ISteamGameServer_AssociateWithClan": [
+   42,
+   3
+  ],
+  "SteamAPI_ISteamGameServer_BLoggedOn": [
+   8,
+   1
+  ],
+  "SteamAPI_ISteamGameServer_BSecure": [
+   9,
+   1
+  ],
+  "SteamAPI_ISteamGameServer_BUpdateUserData": [
+   27,
+   5
+  ],
+  "SteamAPI_ISteamGameServer_BeginAuthSession": [
+   29,
+   5
+  ],
+  "SteamAPI_ISteamGameServer_CancelAuthTicket": [
+   31,
+   2
+  ],
+  "SteamAPI_ISteamGameServer_ClearAllKeyValues": [
+   19,
+   1
+  ],
+  "SteamAPI_ISteamGameServer_ComputeNewPlayerCompatibility": [
+   43,
+   3
+  ],
+  "SteamAPI_ISteamGameServer_CreateUnauthenticatedUserConnection": [
+   25,
+   1
+  ],
+  "SteamAPI_ISteamGameServer_EnableHeartbeats": [
+   39,
+   2
+  ],
+  "SteamAPI_ISteamGameServer_EndAuthSession": [
+   30,
+   3
+  ],
+  "SteamAPI_ISteamGameServer_ForceHeartbeat": [
+   41,
+   1
+  ],
+  "SteamAPI_ISteamGameServer_GetAuthSessionTicket": [
+   28,
+   4
+  ],
+  "SteamAPI_ISteamGameServer_GetGameplayStats": [
+   34,
+   1
+  ],
+  "SteamAPI_ISteamGameServer_GetNextOutgoingPacket": [
+   38,
+   5
+  ],
+  "SteamAPI_ISteamGameServer_GetPublicIP": [
+   36,
+   1
+  ],
+  "SteamAPI_ISteamGameServer_GetServerReputation": [
+   35,
+   1
+  ],
+  "SteamAPI_ISteamGameServer_GetSteamID": [
+   10,
+   1
+  ],
+  "SteamAPI_ISteamGameServer_HandleIncomingPacket": [
+   37,
+   5
+  ],
+  "SteamAPI_ISteamGameServer_InitGameServer": [
+   0,
+   7
+  ],
+  "SteamAPI_ISteamGameServer_LogOff": [
+   7,
+   1
+  ],
+  "SteamAPI_ISteamGameServer_LogOn": [
+   5,
+   2
+  ],
+  "SteamAPI_ISteamGameServer_LogOnAnonymous": [
+   6,
+   1
+  ],
+  "SteamAPI_ISteamGameServer_RequestUserGroupStatus": [
+   33,
+   5
+  ],
+  "SteamAPI_ISteamGameServer_SendUserConnectAndAuthenticate": [
+   24,
+   5
+  ],
+  "SteamAPI_ISteamGameServer_SendUserDisconnect": [
+   26,
+   3
+  ],
+  "SteamAPI_ISteamGameServer_SetBotPlayerCount": [
+   13,
+   2
+  ],
+  "SteamAPI_ISteamGameServer_SetDedicatedServer": [
+   4,
+   2
+  ],
+  "SteamAPI_ISteamGameServer_SetGameData": [
+   22,
+   2
+  ],
+  "SteamAPI_ISteamGameServer_SetGameDescription": [
+   2,
+   2
+  ],
+  "SteamAPI_ISteamGameServer_SetGameTags": [
+   21,
+   2
+  ],
+  "SteamAPI_ISteamGameServer_SetHeartbeatInterval": [
+   40,
+   2
+  ],
+  "SteamAPI_ISteamGameServer_SetKeyValue": [
+   20,
+   3
+  ],
+  "SteamAPI_ISteamGameServer_SetMapName": [
+   15,
+   2
+  ],
+  "SteamAPI_ISteamGameServer_SetMaxPlayerCount": [
+   12,
+   2
+  ],
+  "SteamAPI_ISteamGameServer_SetModDir": [
+   3,
+   2
+  ],
+  "SteamAPI_ISteamGameServer_SetPasswordProtected": [
+   16,
+   2
+  ],
+  "SteamAPI_ISteamGameServer_SetProduct": [
+   1,
+   2
+  ],
+  "SteamAPI_ISteamGameServer_SetRegion": [
+   23,
+   2
+  ],
+  "SteamAPI_ISteamGameServer_SetServerName": [
+   14,
+   2
+  ],
+  "SteamAPI_ISteamGameServer_SetSpectatorPort": [
+   17,
+   2
+  ],
+  "SteamAPI_ISteamGameServer_SetSpectatorServerName": [
+   18,
+   2
+  ],
+  "SteamAPI_ISteamGameServer_UserHasLicenseForApp": [
+   32,
+   4
+  ],
+  "SteamAPI_ISteamGameServer_WasRestartRequested": [
+   11,
+   1
+  ],
+  "SteamAPI_ISteamHTTP_CreateCookieContainer": [
+   17,
+   2
+  ],
+  "SteamAPI_ISteamHTTP_CreateHTTPRequest": [
+   0,
+   3
+  ],
+  "SteamAPI_ISteamHTTP_DeferHTTPRequest": [
+   7,
+   2
+  ],
+  "SteamAPI_ISteamHTTP_GetHTTPDownloadProgressPct": [
+   15,
+   3
+  ],
+  "SteamAPI_ISteamHTTP_GetHTTPRequestWasTimedOut": [
+   24,
+   3
+  ],
+  "SteamAPI_ISteamHTTP_GetHTTPResponseBodyData": [
+   12,
+   4
+  ],
+  "SteamAPI_ISteamHTTP_GetHTTPResponseBodySize": [
+   11,
+   3
+  ],
+  "SteamAPI_ISteamHTTP_GetHTTPResponseHeaderSize": [
+   9,
+   4
+  ],
+  "SteamAPI_ISteamHTTP_GetHTTPResponseHeaderValue": [
+   10,
+   5
+  ],
+  "SteamAPI_ISteamHTTP_GetHTTPStreamingResponseBodyData": [
+   13,
+   5
+  ],
+  "SteamAPI_ISteamHTTP_PrioritizeHTTPRequest": [
+   8,
+   2
+  ],
+  "SteamAPI_ISteamHTTP_ReleaseCookieContainer": [
+   18,
+   2
+  ],
+  "SteamAPI_ISteamHTTP_ReleaseHTTPRequest": [
+   14,
+   2
+  ],
+  "SteamAPI_ISteamHTTP_SendHTTPRequest": [
+   5,
+   3
+  ],
+  "SteamAPI_ISteamHTTP_SendHTTPRequestAndStreamResponse": [
+   6,
+   3
+  ],
+  "SteamAPI_ISteamHTTP_SetCookie": [
+   19,
+   5
+  ],
+  "SteamAPI_ISteamHTTP_SetHTTPRequestAbsoluteTimeoutMS": [
+   23,
+   3
+  ],
+  "SteamAPI_ISteamHTTP_SetHTTPRequestContextValue": [
+   1,
+   4
+  ],
+  "SteamAPI_ISteamHTTP_SetHTTPRequestCookieContainer": [
+   20,
+   3
+  ],
+  "SteamAPI_ISteamHTTP_SetHTTPRequestGetOrPostParameter": [
+   4,
+   4
+  ],
+  "SteamAPI_ISteamHTTP_SetHTTPRequestHeaderValue": [
+   3,
+   4
+  ],
+  "SteamAPI_ISteamHTTP_SetHTTPRequestNetworkActivityTimeout": [
+   2,
+   3
+  ],
+  "SteamAPI_ISteamHTTP_SetHTTPRequestRawPostBody": [
+   16,
+   5
+  ],
+  "SteamAPI_ISteamHTTP_SetHTTPRequestRequiresVerifiedCertificate": [
+   22,
+   3
+  ],
+  "SteamAPI_ISteamHTTP_SetHTTPRequestUserAgentInfo": [
+   21,
+   3
+  ],
+  "SteamAPI_ISteamNetworking_AcceptP2PSessionWithUser": [
+   3,
+   3
+  ],
+  "SteamAPI_ISteamNetworking_AllowP2PPacketRelay": [
+   7,
+   2
+  ],
+  "SteamAPI_ISteamNetworking_CloseP2PChannelWithUser": [
+   5,
+   4
+  ],
+  "SteamAPI_ISteamNetworking_CloseP2PSessionWithUser": [
+   4,
+   3
+  ],
+  "SteamAPI_ISteamNetworking_CreateConnectionSocket": [
+   10,
+   4
+  ],
+  "SteamAPI_ISteamNetworking_CreateListenSocket": [
+   8,
+   5
+  ],
+  "SteamAPI_ISteamNetworking_CreateP2PConnectionSocket": [
+   9,
+   6
+  ],
+  "SteamAPI_ISteamNetworking_DestroyListenSocket": [
+   12,
+   3
+  ],
+  "SteamAPI_ISteamNetworking_DestroySocket": [
+   11,
+   3
+  ],
+  "SteamAPI_ISteamNetworking_GetListenSocketInfo": [
+   19,
+   4
+  ],
+  "SteamAPI_ISteamNetworking_GetMaxPacketSize": [
+   21,
+   2
+  ],
+  "SteamAPI_ISteamNetworking_GetP2PSessionState": [
+   6,
+   4
+  ],
+  "SteamAPI_ISteamNetworking_GetSocketConnectionType": [
+   20,
+   2
+  ],
+  "SteamAPI_ISteamNetworking_GetSocketInfo": [
+   18,
+   6
+  ],
+  "SteamAPI_ISteamNetworking_IsDataAvailable": [
+   16,
+   4
+  ],
+  "SteamAPI_ISteamNetworking_IsDataAvailableOnSocket": [
+   14,
+   3
+  ],
+  "SteamAPI_ISteamNetworking_IsP2PPacketAvailable": [
+   1,
+   3
+  ],
+  "SteamAPI_ISteamNetworking_ReadP2PPacket": [
+   2,
+   6
+  ],
+  "SteamAPI_ISteamNetworking_RetrieveData": [
+   17,
+   6
+  ],
+  "SteamAPI_ISteamNetworking_RetrieveDataFromSocket": [
+   15,
+   5
+  ],
+  "SteamAPI_ISteamNetworking_SendDataOnSocket": [
+   13,
+   5
+  ],
+  "SteamAPI_ISteamNetworking_SendP2PPacket": [
+   0,
+   7
+  ],
+  "SteamAPI_ISteamRemoteStorage_CommitPublishedFileUpdate": [
+   38,
+   3
+  ],
+  "SteamAPI_ISteamRemoteStorage_CreatePublishedFileUpdateRequest": [
+   31,
+   3
+  ],
+  "SteamAPI_ISteamRemoteStorage_DeletePublishedFile": [
+   40,
+   3
+  ],
+  "SteamAPI_ISteamRemoteStorage_EnumeratePublishedFilesByUserAction": [
+   52,
+   3
+  ],
+  "SteamAPI_ISteamRemoteStorage_EnumeratePublishedWorkshopFiles": [
+   53,
+   7
+  ],
+  "SteamAPI_ISteamRemoteStorage_EnumerateUserPublishedFiles": [
+   41,
+   2
+  ],
+  "SteamAPI_ISteamRemoteStorage_EnumerateUserSharedWorkshopFiles": [
+   49,
+   6
+  ],
+  "SteamAPI_ISteamRemoteStorage_EnumerateUserSubscribedFiles": [
+   43,
+   2
+  ],
+  "SteamAPI_ISteamRemoteStorage_FileDelete": [
+   6,
+   2
+  ],
+  "SteamAPI_ISteamRemoteStorage_FileExists": [
+   13,
+   2
+  ],
+  "SteamAPI_ISteamRemoteStorage_FileForget": [
+   5,
+   2
+  ],
+  "SteamAPI_ISteamRemoteStorage_FilePersisted": [
+   14,
+   2
+  ],
+  "SteamAPI_ISteamRemoteStorage_FileRead": [
+   1,
+   4
+  ],
+  "SteamAPI_ISteamRemoteStorage_FileReadAsync": [
+   3,
+   4
+  ],
+  "SteamAPI_ISteamRemoteStorage_FileReadAsyncComplete": [
+   4,
+   5
+  ],
+  "SteamAPI_ISteamRemoteStorage_FileShare": [
+   7,
+   2
+  ],
+  "SteamAPI_ISteamRemoteStorage_FileWrite": [
+   0,
+   4
+  ],
+  "SteamAPI_ISteamRemoteStorage_FileWriteAsync": [
+   2,
+   4
+  ],
+  "SteamAPI_ISteamRemoteStorage_FileWriteStreamCancel": [
+   12,
+   3
+  ],
+  "SteamAPI_ISteamRemoteStorage_FileWriteStreamClose": [
+   11,
+   3
+  ],
+  "SteamAPI_ISteamRemoteStorage_FileWriteStreamOpen": [
+   9,
+   2
+  ],
+  "SteamAPI_ISteamRemoteStorage_FileWriteStreamWriteChunk": [
+   10,
+   5
+  ],
+  "SteamAPI_ISteamRemoteStorage_GetCachedUGCCount": [
+   28,
+   1
+  ],
+  "SteamAPI_ISteamRemoteStorage_GetCachedUGCHandle": [
+   29,
+   2
+  ],
+  "SteamAPI_ISteamRemoteStorage_GetFileCount": [
+   18,
+   1
+  ],
+  "SteamAPI_ISteamRemoteStorage_GetFileNameAndSize": [
+   19,
+   3
+  ],
+  "SteamAPI_ISteamRemoteStorage_GetFileSize": [
+   15,
+   2
+  ],
+  "SteamAPI_ISteamRemoteStorage_GetFileTimestamp": [
+   16,
+   2
+  ],
+  "SteamAPI_ISteamRemoteStorage_GetPublishedFileDetails": [
+   39,
+   4
+  ],
+  "SteamAPI_ISteamRemoteStorage_GetPublishedItemVoteDetails": [
+   46,
+   3
+  ],
+  "SteamAPI_ISteamRemoteStorage_GetQuota": [
+   20,
+   3
+  ],
+  "SteamAPI_ISteamRemoteStorage_GetSyncPlatforms": [
+   17,
+   2
+  ],
+  "SteamAPI_ISteamRemoteStorage_GetUGCDetails": [
+   26,
+   7
+  ],
+  "SteamAPI_ISteamRemoteStorage_GetUGCDownloadProgress": [
+   25,
+   5
+  ],
+  "SteamAPI_ISteamRemoteStorage_GetUserPublishedItemVoteDetails": [
+   48,
+   3
+  ],
+  "SteamAPI_ISteamRemoteStorage_IsCloudEnabledForAccount": [
+   21,
+   1
+  ],
+  "SteamAPI_ISteamRemoteStorage_IsCloudEnabledForApp": [
+   22,
+   1
+  ],
+  "SteamAPI_ISteamRemoteStorage_PublishVideo": [
+   50,
+   10
+  ],
+  "SteamAPI_ISteamRemoteStorage_PublishWorkshopFile": [
+   30,
+   9
+  ],
+  "SteamAPI_ISteamRemoteStorage_SetCloudEnabledForApp": [
+   23,
+   2
+  ],
+  "SteamAPI_ISteamRemoteStorage_SetSyncPlatforms": [
+   8,
+   3
+  ],
+  "SteamAPI_ISteamRemoteStorage_SetUserPublishedFileAction": [
+   51,
+   4
+  ],
+  "SteamAPI_ISteamRemoteStorage_SubscribePublishedFile": [
+   42,
+   3
+  ],
+  "SteamAPI_ISteamRemoteStorage_UGCDownload": [
+   24,
+   4
+  ],
+  "SteamAPI_ISteamRemoteStorage_UGCDownloadToLocation": [
+   54,
+   5
+  ],
+  "SteamAPI_ISteamRemoteStorage_UGCRead": [
+   27,
+   7
+  ],
+  "SteamAPI_ISteamRemoteStorage_UnsubscribePublishedFile": [
+   44,
+   3
+  ],
+  "SteamAPI_ISteamRemoteStorage_UpdatePublishedFileDescription": [
+   35,
+   4
+  ],
+  "SteamAPI_ISteamRemoteStorage_UpdatePublishedFileFile": [
+   32,
+   4
+  ],
+  "SteamAPI_ISteamRemoteStorage_UpdatePublishedFilePreviewFile": [
+   33,
+   4
+  ],
+  "SteamAPI_ISteamRemoteStorage_UpdatePublishedFileSetChangeDescription": [
+   45,
+   4
+  ],
+  "SteamAPI_ISteamRemoteStorage_UpdatePublishedFileTags": [
+   37,
+   4
+  ],
+  "SteamAPI_ISteamRemoteStorage_UpdatePublishedFileTitle": [
+   34,
+   4
+  ],
+  "SteamAPI_ISteamRemoteStorage_UpdatePublishedFileVisibility": [
+   36,
+   4
+  ],
+  "SteamAPI_ISteamRemoteStorage_UpdateUserPublishedItemVote": [
+   47,
+   4
+  ],
+  "SteamAPI_ISteamUGC_AddAppDependency": [
+   70,
+   4
+  ],
+  "SteamAPI_ISteamUGC_AddDependency": [
+   68,
+   5
+  ],
+  "SteamAPI_ISteamUGC_AddExcludedTag": [
+   15,
+   4
+  ],
+  "SteamAPI_ISteamUGC_AddItemKeyValueTag": [
+   43,
+   5
+  ],
+  "SteamAPI_ISteamUGC_AddItemPreviewFile": [
+   44,
+   5
+  ],
+  "SteamAPI_ISteamUGC_AddItemPreviewVideo": [
+   45,
+   4
+  ],
+  "SteamAPI_ISteamUGC_AddItemToFavorites": [
+   53,
+   4
+  ],
+  "SteamAPI_ISteamUGC_AddRequiredKeyValueTag": [
+   30,
+   5
+  ],
+  "SteamAPI_ISteamUGC_AddRequiredTag": [
+   14,
+   4
+  ],
+  "SteamAPI_ISteamUGC_BInitWorkshopForGameServer": [
+   63,
+   3
+  ],
+  "SteamAPI_ISteamUGC_CreateItem": [
+   32,
+   3
+  ],
+  "SteamAPI_ISteamUGC_CreateQueryAllUGCRequest": [
+   1,
+   6
+  ],
+  "SteamAPI_ISteamUGC_CreateQueryUGCDetailsRequest": [
+   2,
+   3
+  ],
+  "SteamAPI_ISteamUGC_CreateQueryUserUGCRequest": [
+   0,
+   8
+  ],
+  "SteamAPI_ISteamUGC_DeleteItem": [
+   73,
+   3
+  ],
+  "SteamAPI_ISteamUGC_DownloadItem": [
+   62,
+   4
+  ],
+  "SteamAPI_ISteamUGC_GetAppDependencies": [
+   72,
+   3
+  ],
+  "SteamAPI_ISteamUGC_GetItemDownloadInfo": [
+   61,
+   5
+  ],
+  "SteamAPI_ISteamUGC_GetItemInstallInfo": [
+   60,
+   7
+  ],
+  "SteamAPI_ISteamUGC_GetItemState": [
+   59,
+   3
+  ],
+  "SteamAPI_ISteamUGC_GetItemUpdateProgress": [
+   50,
+   5
+  ],
+  "SteamAPI_ISteamUGC_GetNumSubscribedItems": [
+   57,
+   1
+  ],
+  "SteamAPI_ISteamUGC_GetQueryUGCAdditionalPreview": [
+   10,
+   10
+  ],
+  "SteamAPI_ISteamUGC_GetQueryUGCChildren": [
+   7,
+   6
+  ],
+  "SteamAPI_ISteamUGC_GetQueryUGCKeyValueTag": [
+   12,
+   9
+  ],
+  "SteamAPI_ISteamUGC_GetQueryUGCMetadata": [
+   6,
+   6
+  ],
+  "SteamAPI_ISteamUGC_GetQueryUGCNumAdditionalPreviews": [
+   9,
+   4
+  ],
+  "SteamAPI_ISteamUGC_GetQueryUGCNumKeyValueTags": [
+   11,
+   4
+  ],
+  "SteamAPI_ISteamUGC_GetQueryUGCPreviewURL": [
+   5,
+   6
+  ],
+  "SteamAPI_ISteamUGC_GetQueryUGCResult": [
+   4,
+   5
+  ],
+  "SteamAPI_ISteamUGC_GetQueryUGCStatistic": [
+   8,
+   6
+  ],
+  "SteamAPI_ISteamUGC_GetSubscribedItems": [
+   58,
+   3
+  ],
+  "SteamAPI_ISteamUGC_GetUserItemVote": [
+   52,
+   3
+  ],
+  "SteamAPI_ISteamUGC_ReleaseQueryUGCRequest": [
+   13,
+   3
+  ],
+  "SteamAPI_ISteamUGC_RemoveAppDependency": [
+   71,
+   4
+  ],
+  "SteamAPI_ISteamUGC_RemoveDependency": [
+   69,
+   5
+  ],
+  "SteamAPI_ISteamUGC_RemoveItemFromFavorites": [
+   54,
+   4
+  ],
+  "SteamAPI_ISteamUGC_RemoveItemKeyValueTags": [
+   42,
+   4
+  ],
+  "SteamAPI_ISteamUGC_RemoveItemPreview": [
+   48,
+   4
+  ],
+  "SteamAPI_ISteamUGC_RequestUGCDetails": [
+   31,
+   4
+  ],
+  "SteamAPI_ISteamUGC_SendQueryUGCRequest": [
+   3,
+   3
+  ],
+  "SteamAPI_ISteamUGC_SetAllowCachedResponse": [
+   25,
+   4
+  ],
+  "SteamAPI_ISteamUGC_SetCloudFileNameFilter": [
+   26,
+   4
+  ],
+  "SteamAPI_ISteamUGC_SetItemContent": [
+   40,
+   4
+  ],
+  "SteamAPI_ISteamUGC_SetItemDescription": [
+   35,
+   4
+  ],
+  "SteamAPI_ISteamUGC_SetItemMetadata": [
+   37,
+   4
+  ],
+  "SteamAPI_ISteamUGC_SetItemPreview": [
+   41,
+   4
+  ],
+  "SteamAPI_ISteamUGC_SetItemTags": [
+   39,
+   4
+  ],
+  "SteamAPI_ISteamUGC_SetItemTitle": [
+   34,
+   4
+  ],
+  "SteamAPI_ISteamUGC_SetItemUpdateLanguage": [
+   36,
+   4
+  ],
+  "SteamAPI_ISteamUGC_SetItemVisibility": [
+   38,
+   4
+  ],
+  "SteamAPI_ISteamUGC_SetLanguage": [
+   24,
+   4
+  ],
+  "SteamAPI_ISteamUGC_SetMatchAnyTag": [
+   27,
+   4
+  ],
+  "SteamAPI_ISteamUGC_SetRankedByTrendDays": [
+   29,
+   4
+  ],
+  "SteamAPI_ISteamUGC_SetReturnAdditionalPreviews": [
+   21,
+   4
+  ],
+  "SteamAPI_ISteamUGC_SetReturnChildren": [
+   20,
+   4
+  ],
+  "SteamAPI_ISteamUGC_SetReturnKeyValueTags": [
+   17,
+   4
+  ],
+  "SteamAPI_ISteamUGC_SetReturnLongDescription": [
+   18,
+   4
+  ],
+  "SteamAPI_ISteamUGC_SetReturnMetadata": [
+   19,
+   4
+  ],
+  "SteamAPI_ISteamUGC_SetReturnOnlyIDs": [
+   16,
+   4
+  ],
+  "SteamAPI_ISteamUGC_SetReturnPlaytimeStats": [
+   23,
+   4
+  ],
+  "SteamAPI_ISteamUGC_SetReturnTotalOnly": [
+   22,
+   4
+  ],
+  "SteamAPI_ISteamUGC_SetSearchText": [
+   28,
+   4
+  ],
+  "SteamAPI_ISteamUGC_SetUserItemVote": [
+   51,
+   4
+  ],
+  "SteamAPI_ISteamUGC_StartItemUpdate": [
+   33,
+   4
+  ],
+  "SteamAPI_ISteamUGC_StartPlaytimeTracking": [
+   65,
+   3
+  ],
+  "SteamAPI_ISteamUGC_StopPlaytimeTracking": [
+   66,
+   3
+  ],
+  "SteamAPI_ISteamUGC_StopPlaytimeTrackingForAllItems": [
+   67,
+   1
+  ],
+  "SteamAPI_ISteamUGC_SubmitItemUpdate": [
+   49,
+   4
+  ],
+  "SteamAPI_ISteamUGC_SubscribeItem": [
+   55,
+   3
+  ],
+  "SteamAPI_ISteamUGC_SuspendDownloads": [
+   64,
+   2
+  ],
+  "SteamAPI_ISteamUGC_UnsubscribeItem": [
+   56,
+   3
+  ],
+  "SteamAPI_ISteamUGC_UpdateItemPreviewFile": [
+   46,
+   5
+  ],
+  "SteamAPI_ISteamUGC_UpdateItemPreviewVideo": [
+   47,
+   5
+  ],
+  "SteamAPI_ISteamUserStats_AttachLeaderboardUGC": [
+   32,
+   5
+  ],
+  "SteamAPI_ISteamUserStats_ClearAchievement": [
+   8,
+   2
+  ],
+  "SteamAPI_ISteamUserStats_DownloadLeaderboardEntries": [
+   28,
+   6
+  ],
+  "SteamAPI_ISteamUserStats_DownloadLeaderboardEntriesForUsers": [
+   29,
+   5
+  ],
+  "SteamAPI_ISteamUserStats_FindLeaderboard": [
+   23,
+   2
+  ],
+  "SteamAPI_ISteamUserStats_FindOrCreateLeaderboard": [
+   22,
+   4
+  ],
+  "SteamAPI_ISteamUserStats_GetAchievement": [
+   6,
+   3
+  ],
+  "SteamAPI_ISteamUserStats_GetAchievementAchievedPercent": [
+   37,
+   3
+  ],
+  "SteamAPI_ISteamUserStats_GetAchievementAndUnlockTime": [
+   9,
+   4
+  ],
+  "SteamAPI_ISteamUserStats_GetAchievementDisplayAttribute": [
+   12,
+   3
+  ],
+  "SteamAPI_ISteamUserStats_GetAchievementIcon": [
+   11,
+   2
+  ],
+  "SteamAPI_ISteamUserStats_GetAchievementName": [
+   15,
+   2
+  ],
+  "SteamAPI_ISteamUserStats_GetDownloadedLeaderboardEntry": [
+   30,
+   7
+  ],
+  "SteamAPI_ISteamUserStats_GetGlobalStat": [
+   39,
+   3
+  ],
+  "SteamAPI_ISteamUserStats_GetGlobalStat0": [
+   40,
+   3
+  ],
+  "SteamAPI_ISteamUserStats_GetGlobalStatHistory": [
+   41,
+   4
+  ],
+  "SteamAPI_ISteamUserStats_GetGlobalStatHistory0": [
+   42,
+   4
+  ],
+  "SteamAPI_ISteamUserStats_GetLeaderboardDisplayType": [
+   27,
+   3
+  ],
+  "SteamAPI_ISteamUserStats_GetLeaderboardEntryCount": [
+   25,
+   3
+  ],
+  "SteamAPI_ISteamUserStats_GetLeaderboardName": [
+   24,
+   3
+  ],
+  "SteamAPI_ISteamUserStats_GetLeaderboardSortMethod": [
+   26,
+   3
+  ],
+  "SteamAPI_ISteamUserStats_GetMostAchievedAchievementInfo": [
+   35,
+   5
+  ],
+  "SteamAPI_ISteamUserStats_GetNextMostAchievedAchievementInfo": [
+   36,
+   6
+  ],
+  "SteamAPI_ISteamUserStats_GetNumAchievements": [
+   14,
+   1
+  ],
+  "SteamAPI_ISteamUserStats_GetNumberOfCurrentPlayers": [
+   33,
+   1
+  ],
+  "SteamAPI_ISteamUserStats_GetStat": [
+   1,
+   3
+  ],
+  "SteamAPI_ISteamUserStats_GetStat0": [
+   2,
+   3
+  ],
+  "SteamAPI_ISteamUserStats_GetUserAchievement": [
+   19,
+   5
+  ],
+  "SteamAPI_ISteamUserStats_GetUserAchievementAndUnlockTime": [
+   20,
+   6
+  ],
+  "SteamAPI_ISteamUserStats_GetUserStat": [
+   17,
+   5
+  ],
+  "SteamAPI_ISteamUserStats_GetUserStat0": [
+   18,
+   5
+  ],
+  "SteamAPI_ISteamUserStats_IndicateAchievementProgress": [
+   13,
+   4
+  ],
+  "SteamAPI_ISteamUserStats_RequestCurrentStats": [
+   0,
+   1
+  ],
+  "SteamAPI_ISteamUserStats_RequestGlobalAchievementPercentages": [
+   34,
+   1
+  ],
+  "SteamAPI_ISteamUserStats_RequestGlobalStats": [
+   38,
+   2
+  ],
+  "SteamAPI_ISteamUserStats_RequestUserStats": [
+   16,
+   3
+  ],
+  "SteamAPI_ISteamUserStats_ResetAllStats": [
+   21,
+   2
+  ],
+  "SteamAPI_ISteamUserStats_SetAchievement": [
+   7,
+   2
+  ],
+  "SteamAPI_ISteamUserStats_SetStat": [
+   3,
+   3
+  ],
+  "SteamAPI_ISteamUserStats_SetStat0": [
+   4,
+   3
+  ],
+  "SteamAPI_ISteamUserStats_StoreStats": [
+   10,
+   1
+  ],
+  "SteamAPI_ISteamUserStats_UpdateAvgRateStat": [
+   5,
+   5
+  ],
+  "SteamAPI_ISteamUserStats_UploadLeaderboardScore": [
+   31,
+   7
+  ],
+  "SteamAPI_ISteamUser_AdvertiseGame": [
+   19,
+   5
+  ],
+  "SteamAPI_ISteamUser_BIsBehindNAT": [
+   18,
+   1
+  ],
+  "SteamAPI_ISteamUser_BIsPhoneIdentifying": [
+   27,
+   1
+  ],
+  "SteamAPI_ISteamUser_BIsPhoneRequiringVerification": [
+   28,
+   1
+  ],
+  "SteamAPI_ISteamUser_BIsPhoneVerified": [
+   25,
+   1
+  ],
+  "SteamAPI_ISteamUser_BIsTwoFactorEnabled": [
+   26,
+   1
+  ],
+  "SteamAPI_ISteamUser_BLoggedOn": [
+   1,
+   1
+  ],
+  "SteamAPI_ISteamUser_BeginAuthSession": [
+   14,
+   5
+  ],
+  "SteamAPI_ISteamUser_CancelAuthTicket": [
+   16,
+   2
+  ],
+  "SteamAPI_ISteamUser_DecompressVoice": [
+   11,
+   7
+  ],
+  "SteamAPI_ISteamUser_EndAuthSession": [
+   15,
+   3
+  ],
+  "SteamAPI_ISteamUser_GetAuthSessionTicket": [
+   13,
+   4
+  ],
+  "SteamAPI_ISteamUser_GetAvailableVoice": [
+   9,
+   4
+  ],
+  "SteamAPI_ISteamUser_GetEncryptedAppTicket": [
+   21,
+   4
+  ],
+  "SteamAPI_ISteamUser_GetGameBadgeLevel": [
+   22,
+   3
+  ],
+  "SteamAPI_ISteamUser_GetHSteamUser": [
+   0,
+   1
+  ],
+  "SteamAPI_ISteamUser_GetPlayerSteamLevel": [
+   23,
+   1
+  ],
+  "SteamAPI_ISteamUser_GetSteamID": [
+   2,
+   1
+  ],
+  "SteamAPI_ISteamUser_GetUserDataFolder": [
+   6,
+   3
+  ],
+  "SteamAPI_ISteamUser_GetVoice": [
+   10,
+   10
+  ],
+  "SteamAPI_ISteamUser_GetVoiceOptimalSampleRate": [
+   12,
+   1
+  ],
+  "SteamAPI_ISteamUser_InitiateGameConnection": [
+   3,
+   8
+  ],
+  "SteamAPI_ISteamUser_RequestEncryptedAppTicket": [
+   20,
+   3
+  ],
+  "SteamAPI_ISteamUser_RequestStoreAuthURL": [
+   24,
+   2
+  ],
+  "SteamAPI_ISteamUser_StartVoiceRecording": [
+   7,
+   1
+  ],
+  "SteamAPI_ISteamUser_StopVoiceRecording": [
+   8,
+   1
+  ],
+  "SteamAPI_ISteamUser_TerminateGameConnection": [
+   4,
+   3
+  ],
+  "SteamAPI_ISteamUser_TrackAppUsageEvent": [
+   5,
+   5
+  ],
+  "SteamAPI_ISteamUser_UserHasLicenseForApp": [
+   17,
+   4
+  ],
+  "SteamAPI_ISteamUtils_BOverlayNeedsPresent": [
+   18,
+   1
+  ],
+  "SteamAPI_ISteamUtils_CheckFileSignature": [
+   19,
+   2
+  ],
+  "SteamAPI_ISteamUtils_GetAPICallFailureReason": [
+   12,
+   3
+  ],
+  "SteamAPI_ISteamUtils_GetAPICallResult": [
+   13,
+   7
+  ],
+  "SteamAPI_ISteamUtils_GetAppID": [
+   9,
+   1
+  ],
+  "SteamAPI_ISteamUtils_GetCSERIPPort": [
+   7,
+   3
+  ],
+  "SteamAPI_ISteamUtils_GetConnectedUniverse": [
+   2,
+   1
+  ],
+  "SteamAPI_ISteamUtils_GetCurrentBatteryPower": [
+   8,
+   1
+  ],
+  "SteamAPI_ISteamUtils_GetEnteredGamepadTextInput": [
+   22,
+   3
+  ],
+  "SteamAPI_ISteamUtils_GetEnteredGamepadTextLength": [
+   21,
+   1
+  ],
+  "SteamAPI_ISteamUtils_GetIPCCallCount": [
+   15,
+   1
+  ],
+  "SteamAPI_ISteamUtils_GetIPCountry": [
+   4,
+   1
+  ],
+  "SteamAPI_ISteamUtils_GetImageRGBA": [
+   6,
+   4
+  ],
+  "SteamAPI_ISteamUtils_GetImageSize": [
+   5,
+   4
+  ],
+  "SteamAPI_ISteamUtils_GetSecondsSinceAppActive": [
+   0,
+   1
+  ],
+  "SteamAPI_ISteamUtils_GetSecondsSinceComputerActive": [
+   1,
+   1
+  ],
+  "SteamAPI_ISteamUtils_GetServerRealTime": [
+   3,
+   1
+  ],
+  "SteamAPI_ISteamUtils_GetSteamUILanguage": [
+   23,
+   1
+  ],
+  "SteamAPI_ISteamUtils_IsAPICallCompleted": [
+   11,
+   4
+  ],
+  "SteamAPI_ISteamUtils_IsOverlayEnabled": [
+   17,
+   1
+  ],
+  "SteamAPI_ISteamUtils_IsSteamInBigPictureMode": [
+   26,
+   1
+  ],
+  "SteamAPI_ISteamUtils_IsSteamRunningInVR": [
+   24,
+   1
+  ],
+  "SteamAPI_ISteamUtils_IsVRHeadsetStreamingEnabled": [
+   28,
+   1
+  ],
+  "SteamAPI_ISteamUtils_SetOverlayNotificationInset": [
+   25,
+   3
+  ],
+  "SteamAPI_ISteamUtils_SetOverlayNotificationPosition": [
+   10,
+   2
+  ],
+  "SteamAPI_ISteamUtils_SetVRHeadsetStreamingEnabled": [
+   29,
+   2
+  ],
+  "SteamAPI_ISteamUtils_SetWarningMessageHook": [
+   16,
+   2
+  ],
+  "SteamAPI_ISteamUtils_ShowGamepadTextInput": [
+   20,
+   6
+  ],
+  "SteamAPI_ISteamUtils_StartVRDashboard": [
+   27,
+   1
+  ]
+ }
+}

@@ -1,0 +1,42 @@
+# Tests that run without Portal 2's files: tooling (Python) and the runtime
+# against generated fixtures. Recompiling the game itself needs the game data,
+# which cannot live on GitHub, so it stays a manual check.
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    # GitHub's standard macOS arm64 pool frequently hits capacity timeouts;
+    # macos-15-intel runs the same macOS clang/Homebrew/framework suite reliably.
+    runs-on: macos-15-intel
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install host libraries
+        run: |
+          brew install sdl2 freetype fontconfig
+          echo "P2_HOST_PREFIX=$(brew --prefix)" >> "$GITHUB_ENV"
+      - name: Publication boundary audit
+        run: python tools/audit_publication.py
+      - name: make check (Python tests, runtime checks against the generated fixtures)
+        run: make -j4 PYTHON=python check
+      - name: Runtime checks under UBSan
+        run: make -j4 PYTHON=python build/abi-smoke-ubsan && ./build/abi-smoke-ubsan
+      # The tools also support Python 3.9 (setup.sh's minimum); run on the same
+      # runner so we never starve waiting for a second macOS VM.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.9'
+      - name: Python 3.9 compatibility tests
+        run: python -m unittest discover -s tests -p 'test_*.py' -v

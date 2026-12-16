@@ -1,0 +1,349 @@
+// Processus et environnement avec la sémantique glibc i386 / Linux.
+// Les processus fils sont de vrais processus hôtes : fork, execvp, popen et
+// system exécutent réellement la commande (un exécutable ELF Linux échoue donc
+// avec ENOEXEC, comme sur un Linux sans binfmt adapté). Les numéros de signaux
+// et les statuts wait sont traduits entre Darwin et Linux.
+// SHIMS: setenv unsetenv getpid getuid getpwuid gethostname getrusage getloadavg kill wait waitpid
+// SHIMS: geteuid getgid getegid getlogin_r get_nprocs
+// SHIMS: fork execvp execlp popen pclose system _exit exit alarm uuid_generate mallinfo mount
+#include "posix.h"
+#include "modules.h"
+#include <TargetConditionals.h>
+#include <errno.h>
+#include <fcntl.h>
+#include <limits.h>
+#include <mach-o/dyld.h>
+#include <stdio.h>
+#include <pwd.h>
+#include <signal.h>
+#include <stdlib.h>
+#include <sys/resource.h>
+#include <sys/wait.h>
+#include <unistd.h>
+
+
+// Sys_Error du moteur Linux (sys_dll) : « Linux doesn't have minidump stuff,
+// so crash on purpose », *(int *)0 = 0xdeadbeef, sauf avec -nominidumps où il
+// sort par Plat_ExitProcess(100). Ce portage n'écrit pas de minidump (breakpad
+// reste désactivé, steam.c) : l'écriture volontaire ne donnait qu'un faux
+// SIGBUS sur l'adresse invitée 0 (Steam absent : Error("Steam is not
+// running...") au chargement de la DLL serveur). Argument ajouté par
+// src/main.c, sauf si déjà donné ou si P2_SYS_ERROR_CRASH=1 (garder la faute
+// et sa pile invitée pour diagnostiquer une autre erreur fatale) ; NULL sinon.
+const char *rt_minidump_argument(int count, char *const *args) {
+    const char *crash = getenv("P2_SYS_ERROR_CRASH");
+    if (crash && *crash && strcmp(crash, "0")) return NULL;
+    for (int i = 0; i < count; ++i)
+        if (!strcmp(args[i], "-nominidumps")) return NULL;
+    return "-nominidumps";
+}
+
+// Puzzle Maker launches Linux map tools as child processes. Execute the
+// bundled native tool host instead, retaining arguments, pipes and user data.
+const char *rt_map_tool_program(const char *file) {
+    const char *base = strrchr(file, '/'); base = base ? base + 1 : file;
+    if (!strcmp(base, "vbsp_linux")) return "vbsp_linux";
+    if (!strcmp(base, "vvis_linux")) return "vvis_dll.so";
+    if (!strcmp(base, "vrad_linux")) return "vrad_dll.so";
+    return NULL;
+}
+static int exec_map_tool(const char *file, char **original) {
+    const char *program = rt_map_tool_program(file);
+    if (!program || !*rt_game_root()) return 0;
+    char executable[PATH_MAX], compiler[PATH_MAX], images[PATH_MAX];
+    uint32_t size = sizeof(executable);
+    if (_NSGetExecutablePath(executable, &size)) { errno = ENAMETOOLONG; return -1; }
+    char *slash = strrchr(executable, '/');
+    if (!slash) { errno = ENOENT; return -1; }
+    *slash = 0;
+    const char *override = getenv("P2_MAP_COMPILER"), *image_override = getenv("P2_MAP_COMPILER_IMAGES");
+    int n = override ? snprintf(compiler, sizeof(compiler), "%s", override)
+                     : snprintf(compiler, sizeof(compiler), "%s/portal2-map-compiler", executable);
+    if (n < 0 || n >= (int)sizeof(compiler)) { errno = ENAMETOOLONG; return -1; }
+    n = image_override ? snprintf(images, sizeof(images), "%s", image_override)
+                      : snprintf(images, sizeof(images), "%s/../Resources/map-compiler/prep", executable);
+    if (n < 0 || n >= (int)sizeof(images)) { errno = ENAMETOOLONG; return -1; }
+    if (!image_override && access(images, F_OK)) {
+        n = snprintf(images, sizeof(images), "%s/tools/vbsp/prep", executable);
+        if (n < 0 || n >= (int)sizeof(images)) { errno = ENAMETOOLONG; return -1; }
+    }
+    size_t count = 0; while (original[count]) ++count;
+    char **args = calloc(count + 13, sizeof(*args));
+    if (!args) return -1;
+    const char *fixed[] = {compiler, "--images", images, "--game-dir", rt_game_root(),
+        "--linux-root", rt_linux_root(), "--user-dir", rt_user_root(), "--program", program, "--"};
+    for (size_t i = 0; i < 12; ++i) args[i] = (char *)fixed[i];
+    for (size_t i = 1; i < count; ++i) args[11 + i] = original[i];
+    fprintf(stderr, "[map-compiler] %s -> %s\n", file, compiler);
+    execv(compiler, args);
+    int error = errno; free(args); errno = error;
+    return -1;
+}
+
+// Signaux Linux i386 (asm/signal.h) et leurs équivalents Darwin.
+static const struct { int linux_value, darwin; } signal_table[] = {
+    {1, SIGHUP}, {2, SIGINT}, {3, SIGQUIT}, {4, SIGILL}, {5, SIGTRAP}, {6, SIGABRT},
+    {7, SIGBUS}, {8, SIGFPE}, {9, SIGKILL}, {10, SIGUSR1}, {11, SIGSEGV}, {12, SIGUSR2},
+    {13, SIGPIPE}, {14, SIGALRM}, {15, SIGTERM}, {17, SIGCHLD}, {18, SIGCONT}, {19, SIGSTOP},
+    {20, SIGTSTP}, {21, SIGTTIN}, {22, SIGTTOU}, {23, SIGURG}, {24, SIGXCPU}, {25, SIGXFSZ},
+    {26, SIGVTALRM}, {27, SIGPROF}, {28, SIGWINCH}, {29, SIGIO}, {31, SIGSYS},
+};
+int rt_linux_signal(int darwin) {
+    for (size_t i = 0; i < sizeof(signal_table) / sizeof(*signal_table); ++i)
+        if (signal_table[i].darwin == darwin) return signal_table[i].linux_value;
+    return 0;
+}
+int rt_darwin_signal(int linux_value) {
+    for (size_t i = 0; i < sizeof(signal_table) / sizeof(*signal_table); ++i)
+        if (signal_table[i].linux_value == linux_value) return signal_table[i].darwin;
+    return 0;
+}
+uint32_t rt_linux_wait_status(int status) {
+    if (WIFEXITED(status)) return (uint32_t)(WEXITSTATUS(status) & 0xff) << 8;
+    if (WIFSIGNALED(status)) {
+        int sig = rt_linux_signal(WTERMSIG(status));
+        return (uint32_t)(sig ? sig : 0x7e) | (WCOREDUMP(status) ? 0x80u : 0);
+    }
+    if (WIFCONTINUED(status)) return 0xffff;
+    if (WIFSTOPPED(status)) return (uint32_t)rt_linux_signal(WSTOPSIG(status)) << 8 | 0x7f;
+    return (uint32_t)status;
+}
+
+// Les handlers __cxa_atexit invités s'exécutent du plus récent au plus ancien,
+// y compris ceux enregistrés pendant l'exécution des autres (comme glibc).
+// Chacun est effacé avant son appel : un handler déjà exécuté par
+// __cxa_finalize (dlclose) n'est pas rappelé (rt_run_atexit, shims.c). Puis
+// les destructeurs des modules (DT_FINI_ARRAY/DT_FINI), comme _dl_fini.
+static void run_guest_atexit(CPU *c) {
+    rt_run_atexit(c, 0);
+    rt_finalize_modules(c);
+}
+
+// Copie une liste argv invitée terminée par NULL (au plus 65536 entrées).
+static char **host_argv(CPU *c, uint32_t vector) {
+    size_t count = 0;
+    while (R32(vector + 4 * (uint32_t)count)) if (++count > 65536) return NULL;
+    char **result = calloc(count + 1, sizeof(*result));
+    if (!result) return NULL;
+    for (size_t i = 0; i < count; ++i) result[i] = (char *)rt_guest_cstr(c, R32(vector + 4 * (uint32_t)i));
+    return result;
+}
+
+static uint32_t passwd_buffer, passwd_size;
+static int write_passwd(CPU *c, const struct passwd *pw) {
+    const char *fields[] = {pw->pw_name, pw->pw_passwd, pw->pw_gecos, pw->pw_dir, pw->pw_shell};
+    size_t total = 28;
+    for (int i = 0; i < 5; ++i) total += strlen(fields[i] ? fields[i] : "") + 1;
+    if (total > UINT32_MAX) { errno = ENOMEM; return -1; }
+    if (total > passwd_size) {
+        uint32_t grown = rt_realloc(passwd_buffer, (uint32_t)total);
+        if (!grown) { errno = ENOMEM; return -1; }
+        passwd_buffer = grown; passwd_size = (uint32_t)total;
+    }
+    // struct passwd i386 : name, passwd, uid, gid, gecos, dir, shell (28 octets).
+    uint32_t base = passwd_buffer, text = base + 28, pointers[5];
+    for (int i = 0; i < 5; ++i) {
+        const char *value = fields[i] ? fields[i] : "";
+        size_t length = strlen(value) + 1;
+        memcpy(GPTR(text), value, length); pointers[i] = text; text += (uint32_t)length;
+    }
+    (void)c;
+    W32(base, pointers[0]); W32(base + 4, pointers[1]); W32(base + 8, pw->pw_uid); W32(base + 12, pw->pw_gid);
+    W32(base + 16, pointers[2]); W32(base + 20, pointers[3]); W32(base + 24, pointers[4]);
+    return 0;
+}
+
+static int process_shim(CPU *c, const char *name) {
+    if (!strcmp(name, "setenv")) {
+        uint32_t key = rt_arg32(c, 0), value = rt_arg32(c, 1); int overwrite = (int32_t)rt_arg32(c, 2);
+        if (!key) { rt_fail(c, RT_EINVAL); return 1; }
+        const char *k = rt_guest_cstr(c, key);
+        if (!*k || strchr(k, '=')) { rt_fail(c, RT_EINVAL); return 1; }
+        const char *v = rt_guest_cstr(c, value);
+        if (!overwrite && getenv(k)) { c->eax = 0; return 1; }
+        // L'environnement hôte est partagé : les bibliothèques natives (SDL...)
+        // voient les mêmes variables que le code invité.
+        if (setenv(k, v, 1)) { rt_finish(c, -1); return 1; }
+        if (rt_environ_sync()) { rt_fail(c, RT_ENOMEM); return 1; }
+        c->eax = 0;
+    } else if (!strcmp(name, "unsetenv")) {
+        uint32_t key = rt_arg32(c, 0);
+        if (!key) { rt_fail(c, RT_EINVAL); return 1; }
+        const char *k = rt_guest_cstr(c, key);
+        if (!*k || strchr(k, '=')) { rt_fail(c, RT_EINVAL); return 1; }
+        if (unsetenv(k)) { rt_finish(c, -1); return 1; }
+        if (rt_environ_sync()) { rt_fail(c, RT_ENOMEM); return 1; }
+        c->eax = 0;
+    } else if (!strcmp(name, "get_nprocs")) {
+        c->eax = rt_guest_cpu_count();
+    } else if (!strcmp(name, "getpid")) {
+        c->eax = (uint32_t)getpid();
+    } else if (!strcmp(name, "getuid")) {
+        c->eax = (uint32_t)getuid();
+    } else if (!strcmp(name, "geteuid")) {
+        c->eax = (uint32_t)geteuid();
+    } else if (!strcmp(name, "getgid")) {
+        c->eax = (uint32_t)getgid();
+    } else if (!strcmp(name, "getegid")) {
+        c->eax = (uint32_t)getegid();
+    } else if (!strcmp(name, "getlogin_r")) {
+        // Renvoie un numéro d'erreur Linux (0 si réussi), pas -1 + errno.
+        uint32_t buffer = rt_arg32(c, 0), size = rt_arg32(c, 1);
+        char login[256];
+        if (getlogin_r(login, sizeof(login))) { c->eax = (uint32_t)rt_linux_errno(errno); return 1; }
+        size_t length = strlen(login) + 1;
+        if (length > size) { c->eax = RT_ERANGE; return 1; }
+        memcpy(rt_write_span(c, buffer, (uint32_t)length), login, length);
+        c->eax = 0;
+    } else if (!strcmp(name, "getpwuid")) {
+        struct passwd entry, *found = NULL; char buffer[16384];
+        errno = 0;
+        int error = getpwuid_r((uid_t)rt_arg32(c, 0), &entry, buffer, sizeof(buffer), &found);
+        c->eax = 0;
+        if (error) { errno = error; rt_save_errno(c); }
+        else if (found) { if (write_passwd(c, found)) rt_save_errno(c); else c->eax = passwd_buffer; }
+    } else if (!strcmp(name, "gethostname")) {
+        uint32_t out = rt_arg32(c, 0), length = rt_arg32(c, 1);
+        char host[256];
+        if (gethostname(host, sizeof(host))) { rt_finish(c, -1); return 1; }
+        host[sizeof(host) - 1] = 0;
+        size_t node = strlen(host) + 1;
+        size_t copy = length < node ? length : node;
+        memcpy(rt_write_span(c, out, copy), host, copy);
+        if (node > length) { rt_fail(c, RT_ENAMETOOLONG); return 1; }
+        c->eax = 0;
+    } else if (!strcmp(name, "getrusage")) {
+        int who = (int32_t)rt_arg32(c, 0); uint32_t out = rt_arg32(c, 1);
+        if (who == 1) rt_trap(c, c->eip, "getrusage(RUSAGE_THREAD) is not implemented");
+        if (who != 0 && who != -1) { rt_fail(c, RT_EINVAL); return 1; }
+        struct rusage usage;
+        if (getrusage(who ? RUSAGE_CHILDREN : RUSAGE_SELF, &usage)) { rt_finish(c, -1); return 1; }
+        // struct rusage i386 : 2 timeval {long,long} puis 14 long (72 octets).
+        long fields[14] = {usage.ru_maxrss / 1024, usage.ru_ixrss, usage.ru_idrss, usage.ru_isrss,
+            usage.ru_minflt, usage.ru_majflt, usage.ru_nswap, usage.ru_inblock, usage.ru_oublock,
+            usage.ru_msgsnd, usage.ru_msgrcv, usage.ru_nsignals, usage.ru_nvcsw, usage.ru_nivcsw};
+        rt_write_span(c, out, 72);
+        W32(out, (uint32_t)usage.ru_utime.tv_sec); W32(out + 4, (uint32_t)usage.ru_utime.tv_usec);
+        W32(out + 8, (uint32_t)usage.ru_stime.tv_sec); W32(out + 12, (uint32_t)usage.ru_stime.tv_usec);
+        for (int i = 0; i < 14; ++i) W32(out + 16 + 4 * (uint32_t)i, (uint32_t)(fields[i] > INT32_MAX ? INT32_MAX : fields[i]));
+        c->eax = 0;
+    } else if (!strcmp(name, "getloadavg")) {
+        uint32_t out = rt_arg32(c, 0); int count = (int32_t)rt_arg32(c, 1);
+        if (count < 0) { c->eax = UINT32_MAX; return 1; }
+        double values[3]; int result = getloadavg(values, count > 3 ? 3 : count);
+        if (result > 0) { rt_write_span(c, out, (uint64_t)result * 8); for (int i = 0; i < result; ++i) WD(out + 8 * (uint32_t)i, values[i]); }
+        c->eax = (uint32_t)result;
+    } else if (!strcmp(name, "kill")) {
+        int sig = (int32_t)rt_arg32(c, 1), native = sig ? rt_darwin_signal(sig) : 0;
+        if (sig && !native) { rt_fail(c, RT_EINVAL); return 1; }
+        rt_finish(c, kill((pid_t)(int32_t)rt_arg32(c, 0), native));
+    } else if (!strcmp(name, "wait") || !strcmp(name, "waitpid")) {
+        int wide = !strcmp(name, "waitpid");
+        pid_t pid = wide ? (pid_t)(int32_t)rt_arg32(c, 0) : -1;
+        uint32_t out = rt_arg32(c, wide ? 1 : 0), options = wide ? rt_arg32(c, 2) : 0;
+        if (options & ~(1u | 2u | 8u)) {
+            if (options & 0xe0000000u) rt_trap(c, c->eip, "waitpid __WALL/__WCLONE/__WNOTHREAD not supported");
+            rt_fail(c, RT_EINVAL); return 1;
+        }
+        int native = (options & 1 ? WNOHANG : 0) | (options & 2 ? WUNTRACED : 0) | (options & 8 ? WCONTINUED : 0);
+        if (out) rt_write_span(c, out, 4);
+        int status = 0;
+        unsigned saved = options & 1 ? 0 : rt_guest_suspend();
+        pid_t result = waitpid(pid, &status, native); int error = errno;
+        if (!(options & 1)) rt_guest_resume(saved);
+        errno = error;
+        // A compiler child can create overlay files while the parent still
+        // caches their absence (or a lower-layer path). Refresh on process polls.
+        rt_paths_invalidate();
+        if (result > 0 && out) W32(out, rt_linux_wait_status(status));
+        rt_finish(c, result);
+    } else if (!strcmp(name, "fork")) {
+        pid_t result = fork();
+        rt_finish(c, result);
+    } else if (!strcmp(name, "execvp")) {
+        const char *file = rt_guest_cstr(c, rt_arg32(c, 0));
+        char **argv = host_argv(c, rt_arg32(c, 1));
+        if (!argv) { rt_fail(c, RT_E2BIG); return 1; }
+        if (exec_map_tool(file, argv)) { int error = errno; free(argv); errno = error; rt_finish(c, -1); return 1; }
+        const char *resolved = strchr(file, '/') ? rt_read_path(file) : file;
+        if (resolved) execvp(resolved, argv);
+        int error = errno; free(argv); errno = error;
+        rt_finish(c, -1);
+    } else if (!strcmp(name, "execlp")) {
+        const char *file = rt_guest_cstr(c, rt_arg32(c, 0));
+        size_t count = 0;
+        while (rt_arg32(c, (unsigned)(1 + count))) if (++count > 4096) { rt_fail(c, RT_E2BIG); return 1; }
+        char **argv = calloc(count + 1, sizeof(*argv));
+        if (!argv) { rt_fail(c, RT_ENOMEM); return 1; }
+        for (size_t i = 0; i < count; ++i) argv[i] = (char *)rt_guest_cstr(c, rt_arg32(c, (unsigned)(1 + i)));
+        if (exec_map_tool(file, argv)) { int error = errno; free(argv); errno = error; rt_finish(c, -1); return 1; }
+        const char *resolved = strchr(file, '/') ? rt_read_path(file) : file;
+        if (resolved) execvp(resolved, argv);
+        int error = errno; free(argv); errno = error;
+        rt_finish(c, -1);
+    } else if (!strcmp(name, "popen")) {
+        const char *command = rt_guest_cstr(c, rt_arg32(c, 0)), *mode = rt_guest_cstr(c, rt_arg32(c, 1));
+        // glibc : « r » ou « w », suivi éventuellement de « e » (O_CLOEXEC).
+        if ((mode[0] != 'r' && mode[0] != 'w') || (mode[1] && (mode[1] != 'e' || mode[2]))) { c->eax = 0; rt_set_errno(c, RT_EINVAL); return 1; }
+        char native[2] = {mode[0], 0};
+        FILE *file = popen(command, native);
+        if (!file) { rt_save_errno(c); c->eax = 0; return 1; }
+        if (mode[1] == 'e') fcntl(fileno(file), F_SETFD, FD_CLOEXEC);
+        c->eax = rt_stream_new(file);
+        if (!c->eax) { pclose(file); rt_set_errno(c, RT_ENOMEM); }
+    } else if (!strcmp(name, "pclose")) {
+        FILE *file = rt_stream_take(c, rt_arg32(c, 0));
+        unsigned saved = rt_guest_suspend();
+        int status = pclose(file), error = errno;
+        rt_guest_resume(saved);
+        rt_paths_invalidate();
+        errno = error;
+        if (status == -1) rt_finish(c, -1); else c->eax = rt_linux_wait_status(status);
+    } else if (!strcmp(name, "system")) {
+        uint32_t command = rt_arg32(c, 0);
+        if (!command) { c->eax = !access("/bin/sh", X_OK); return 1; }
+        const char *text = rt_guest_cstr(c, command);
+        unsigned saved = rt_guest_suspend();
+#if TARGET_OS_IPHONE
+        int status = -1, error = ENOSYS; (void)text;   // pas de shell ni de processus fils sur iOS
+#else
+        int status = system(text), error = errno;
+#endif
+        rt_guest_resume(saved);
+        rt_paths_invalidate();
+        errno = error;
+        if (status == -1) rt_finish(c, -1); else c->eax = rt_linux_wait_status(status);
+    } else if (!strcmp(name, "_exit")) {
+        int status = (int)(rt_arg32(c, 0) & 0xff);
+        if (status) { fprintf(stderr, "[rt] guest _exit(%d)\n", status); fflush(stderr); }
+        _exit(status);
+    } else if (!strcmp(name, "exit")) {
+        int status = (int)rt_arg32(c, 0);
+        if (status) { fprintf(stderr, "[rt] guest exit(%d)\n", status); fflush(stderr); }
+        run_guest_atexit(c);
+        exit(status);
+    } else if (!strcmp(name, "alarm")) {
+        c->eax = alarm(rt_arg32(c, 0));
+    } else if (!strcmp(name, "uuid_generate")) {
+        // libuuid : UUID aléatoire version 4 quand une source aléatoire existe.
+        uint8_t *out = rt_write_span(c, rt_arg32(c, 0), 16);
+        arc4random_buf(out, 16);
+        out[6] = (uint8_t)((out[6] & 0x0f) | 0x40);
+        out[8] = (uint8_t)((out[8] & 0x3f) | 0x80);
+    } else if (!strcmp(name, "mallinfo")) {
+        // Retour de structure i386 : pointeur caché en premier argument, que
+        // l'appelé retire de la pile (ret $4) et renvoie dans EAX.
+        uint32_t out = rt_arg32(c, 0), arena, used, free_bytes, free_blocks;
+        rt_heap_info(&arena, &used, &free_bytes, &free_blocks);
+        memset(rt_write_span(c, out, 40), 0, 40);
+        W32(out, arena); W32(out + 4, free_blocks); W32(out + 28, used); W32(out + 32, free_bytes);
+        uint32_t return_address = R32(c->esp);
+        c->esp += 4; W32(c->esp, return_address);
+        c->eax = out;
+    } else if (!strcmp(name, "mount")) {
+        if (geteuid()) { rt_fail(c, RT_EPERM); return 1; } // sans CAP_SYS_ADMIN
+        rt_trap(c, c->eip, "mount as root is not supported");
+    } else return 0;
+    return 1;
+}
+RT_SHIM_PROVIDER(process_shim)

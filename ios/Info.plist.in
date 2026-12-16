@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key><string>en</string>
+    <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+    <key>CFBundleExecutable</key><string>@EXECUTABLE@</string>
+    <key>CFBundleIdentifier</key><string>@IDENTIFIER@</string>
+    <key>CFBundleName</key><string>@NAME@</string>
+    <key>CFBundleDisplayName</key><string>@NAME@</string>
+    <key>P2Game</key><string>@GAME@</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>1.0</string>
+    <key>CFBundleVersion</key><string>1</string>
+    <key>CFBundleSupportedPlatforms</key><array><string>@PLATFORM@</string></array>
+    <key>LSRequiresIPhoneOS</key><true/>
+    <key>MinimumOSVersion</key><string>17.0</string>
+    <key>UIRequiredDeviceCapabilities</key><array><string>arm64</string></array>
+    <key>UIDeviceFamily</key><array><integer>1</integer><integer>2</integer></array>
+    <key>UIRequiresFullScreen</key><true/>
+    <key>CADisableMinimumFrameDurationOnPhone</key><true/>
+    <key>UIStatusBarHidden</key><true/>
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+    <key>UISupportedInterfaceOrientations~ipad</key>
+    <array>
+        <string>UIInterfaceOrientationLandscapeLeft</string>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+        <string>UIInterfaceOrientationPortrait</string>
+        <string>UIInterfaceOrientationPortraitUpsideDown</string>
+    </array>
+    <key>UILaunchScreen</key><dict/>
+    <key>UIApplicationSceneManifest</key>
+    <dict>
+        <key>UIApplicationSupportsMultipleScenes</key><true/>
+        <key>UISceneConfigurations</key>
+        <dict>
+            <key>UIWindowSceneSessionRoleApplication</key>
+            <array><dict>
+                <key>UISceneConfigurationName</key><string>Default</string>
+                <key>UISceneDelegateClassName</key><string>P2SceneDelegate</string>
+            </dict></array>
+            <key>UIWindowSceneSessionRoleExternalDisplayNonInteractive</key>
+            <array><dict>
+                <key>UISceneConfigurationName</key><string>TV</string>
+                <key>UISceneDelegateClassName</key><string>DmTVSceneDelegate</string>
+            </dict></array>
+        </dict>
+    </dict>
+    <key>CFBundleIcons</key>
+    <dict><key>CFBundlePrimaryIcon</key><dict><key>CFBundleIconFiles</key><array><string>AppIcon60x60</string></array></dict></dict>
+    <key>CFBundleIcons~ipad</key>
+    <dict><key>CFBundlePrimaryIcon</key><dict><key>CFBundleIconFiles</key>
+        <array><string>AppIcon60x60</string><string>AppIcon76x76</string><string>AppIcon83.5x83.5</string></array></dict></dict>
+    <key>NSLocalNetworkUsageDescription</key><string>@NAME@ uses the local network to discover and play local multiplayer with nearby devices.</string>
+    <key>NSBluetoothAlwaysUsageDescription</key><string>@NAME@ uses Bluetooth to support wireless game controllers.</string>
+    <key>NSMicrophoneUsageDescription</key><string>@NAME@ accesses audio hardware for in-game sound.</string>
+    <key>ITSAppUsesNonExemptEncryption</key><false/>
+    <key>NSBonjourServices</key>
+    <array>
+        <string>_l4d2lan._udp</string>
+    </array>
+    <key>UIFileSharingEnabled</key><true/>
+    <key>LSSupportsOpeningDocumentsInPlace</key><true/>
+</dict>
+</plist>
